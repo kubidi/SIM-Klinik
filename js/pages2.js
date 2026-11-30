@@ -11,7 +11,7 @@
       root.innerHTML = '<div class="page-head"><div><h1>Farmasi</h1><div class="sub">Resep masuk dari dokter · stok dipotong otomatis (FEFO)</div></div></div><div id="fr">' + U.skel(3) + '</div>';
       U.on(root, { st: async el => { const r = this.rows.find(x => x.id_resep === el.dataset.id); const old = r.status; r.status = el.dataset.s; this.draw(root);
         try { const x = await API.call('resep.status', { id_resep: el.dataset.id, status: el.dataset.s }); if (x.mutasi && x.mutasi.length) U.toast('Stok terpotong dari ' + x.mutasi.length + ' batch', 'ok'); API.invalidate('obat.list'); } catch (e) { r.status = old; this.draw(root); U.toast(e.message, 'err'); } },
-        det: async el => { const d = await U.act(el, () => API.call('rme.get', { id_kunjungan: this.rows.find(x => x.id_resep === el.dataset.id).id_kunjungan })); if (!d) return; U.modal({ title: 'Resep · ' + d.pasien.nama, body: (d.pasien.alergi ? '<div class="alert warn">Alergi: ' + E(d.pasien.alergi) + '</div>' : '') + U.table([{ l: 'Obat', k: 'nama_obat' }, { l: 'Dosis', k: 'dosis' }, { l: 'Aturan pakai', k: 'aturan_pakai' }, { l: 'Jumlah', k: 'jumlah', r: 1 }], d.resep ? d.resep.detail : []), footer: '<button class="btn" data-x>Tutup</button>' }); } });
+        det: el => { const d = this.rows.find(x => x.id_resep === el.dataset.id); if (!d) return; U.modal({ title: 'Resep · ' + d.nama_pasien, body: (d.alergi ? '<div class="alert warn">Alergi: ' + E(d.alergi) + '</div>' : '') + U.table([{ l: 'Obat', k: 'nama_obat' }, { l: 'Dosis', k: 'dosis' }, { l: 'Aturan pakai', k: 'aturan_pakai' }, { l: 'Jumlah', k: 'jumlah', r: 1 }], d.detail || []), footer: '<button class="btn" data-x>Tutup</button>' }); } });
     },
     rows: [],
     draw(root) {
