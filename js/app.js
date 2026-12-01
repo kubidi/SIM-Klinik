@@ -47,22 +47,15 @@
   function buildShell() {
     const groups = []; App.menu.forEach(m => { let g = groups.find(x => x.n === m.g); if (!g) groups.push(g = { n: m.g, i: [] }); g.i.push(m); });
     const klinik = (App.ref.settings && App.ref.settings.NAMA_KLINIK) || 'SIM Klinik'; ls.set('sk_name', klinik);
-<<<<<<< HEAD
-    $('#shell').innerHTML = '<div class="shell"><aside class="sidebar" id="sidebar" aria-label="Menu utama"><div class="sb-brand"><div class="sb-logo">' + U.ic('steth') + '</div><div><b>' + E(klinik) + '</b><span>SIM Klinik</span></div></div><nav class="sb-nav">' + groups.map(g => '<div class="sb-group">' + E(g.n) + '</div>' + g.i.map(m => '<button class="nav-item" data-nav="' + m.id + '">' + U.ic(m.icon) + '<span>' + E(m.label) + '</span></button>').join('')).join('') + '</nav><div class="sb-foot"><div class="inline" style="justify-content:space-between"><div style="min-width:0"><div class="fw6" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + E(App.user.nama) + '</div><div class="small muted">' + E(App.user.role.replace('_', ' ')) + '</div></div><button class="btn sm" id="btn-out" title="Keluar">' + U.ic('logout', 'sm') + ' Keluar</button></div></div></aside><div class="scrim hidden" id="scrim"></div><div class="main"><header class="topbar"><button class="btn ghost icon-only burger" id="burger" aria-label="Menu">' + U.ic('menu') + '</button><div class="title" id="tb-title"></div>' + (App.user.darurat ? '<span class="badge b-warn">Akses darurat</span>' : '') + '<span class="tb-live" id="tb-live" title="Pembaruan otomatis"><i class="dot"></i><span class="hide-sm">Langsung</span></span><button class="btn ghost" id="btn-pwa" hidden>' + U.ic('plus', 'sm') + ' Pasang</button><button class="btn ghost icon-only" id="btn-theme" aria-label="Ganti tema">' + U.ic('moon') + '</button></header><main class="content" id="content"></main></div></div>';
-=======
     $('#shell').innerHTML = '<div class="shell"><aside class="sidebar" id="sidebar" aria-label="Menu utama"><div class="sb-brand"><div class="sb-logo">' + U.ic('steth') + '</div><div><b>' + E(klinik) + '</b><span>SIM Klinik</span></div></div><nav class="sb-nav">' + groups.map(g => '<div class="sb-group">' + E(g.n) + '</div>' + g.i.map(m => '<button class="nav-item" data-nav="' + m.id + '">' + U.ic(m.icon) + '<span>' + E(m.label) + '</span></button>').join('')).join('') + '</nav><div class="sb-foot"><div class="inline" style="justify-content:space-between"><div style="min-width:0"><div class="fw6" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + E(App.user.nama) + '</div><div class="small muted">' + E(App.user.role.replace('_', ' ')) + '</div></div><button class="btn sm" id="btn-notif" title="Pemberitahuan" hidden></button><button class="btn sm" id="btn-pw" title="Ganti kata sandi">' + U.ic('lock', 'sm') + ' <span class="hide-sm">Sandi</span></button><button class="btn sm" id="btn-out" title="Keluar">' + U.ic('logout', 'sm') + ' Keluar</button></div></div></aside><div class="scrim hidden" id="scrim"></div><div class="main"><header class="topbar"><button class="btn ghost icon-only burger" id="burger" aria-label="Menu">' + U.ic('menu') + '</button><div class="title" id="tb-title"></div>' + (App.user.darurat ? '<span class="badge b-warn">Akses darurat</span>' : '') + '<span class="tb-live" id="tb-live" title="Pembaruan otomatis"><i class="dot"></i><span class="hide-sm">Langsung</span></span><button class="btn ghost" id="btn-pwa" hidden>' + U.ic('plus', 'sm') + ' Pasang</button><button class="btn ghost icon-only" id="btn-theme" aria-label="Ganti tema">' + U.ic('moon') + '</button></header><main class="content" id="content"></main></div></div>';
->>>>>>> e530d8a (SIM Klinik v2.2.0)
     const sb = $('#sidebar'), sc = $('#scrim');
     $('#burger').onclick = () => { sb.classList.toggle('open'); sc.classList.toggle('hidden', !sb.classList.contains('open')); };
     sc.onclick = () => { sb.classList.remove('open'); sc.classList.add('hidden'); };
     $('#btn-theme').onclick = () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     $('#btn-out').onclick = () => App.logout();
-<<<<<<< HEAD
-=======
     $('#btn-pw').onclick = () => App.gantiSandi();
     $('#btn-notif').onclick = () => { const n = App.notif || []; U.modal({ title: 'Pemberitahuan', body: n.length ? '<ul class="list">' + n.map(x => '<li>' + E(x.teks) + '</li>').join('') + '</ul>' : '<p class="muted">Tidak ada pemberitahuan.</p>', footer: '<button class="btn" data-x>Tutup</button>' }); };
     ringkas();
->>>>>>> e530d8a (SIM Klinik v2.2.0)
     const nav = $('.sb-nav');
     nav.addEventListener('click', e => { const b = e.target.closest('[data-nav]'); if (b) App.go('#/' + b.dataset.nav); });
     const pf = e => { const b = e.target.closest('[data-nav]'); if (b && PRE[b.dataset.nav]) PRE[b.dataset.nav].forEach(c => API.prefetch(c[0], c[1])); };
@@ -77,8 +70,6 @@
     safe(() => Struk.pasang({ templates: b.ref.struk.templates, server: b.ref.struk.printer, logoUrl: b.ref.struk.printer.logo || '', appUrl: location.origin + location.pathname }));
     if (!booted) { booted = true; buildShell(); route(); } else { const t = $('#tb-live'); }
   }
-<<<<<<< HEAD
-=======
   // Ganti kata sandi sendiri (kebijakan: min. 8 karakter, huruf + angka)
   App.gantiSandi = function () {
     if (App.user && App.user.darurat) return U.toast('Akun darurat: gunakan resetAksesDarurat() di Apps Script.', 'warn', 5000);
@@ -92,7 +83,6 @@
     try { const r = await API.call('app.ringkasan', {}); App.notif = r.notif || []; const b = $('#btn-notif'); if (b) { b.hidden = !App.notif.length; b.innerHTML = U.ic('bell', 'sm') + ' ' + App.notif.length; } const l = $('#tb-live span'); if (l) l.textContent = r.berjalan && r.berjalan.length ? 'Dipanggil: ' + r.berjalan.map(x => x.no).join(', ') : 'Langsung'; } catch (e) { }
   }
   App.ringkas = ringkas;
->>>>>>> e530d8a (SIM Klinik v2.2.0)
   App.onLogin = async function () {
     $('#global-loader').classList.remove('hidden');
     try { booted = false; App.user = null; const b = await API.call('boot', {}); applyBoot(b); const home = b.user.role === 'pasien' ? '#/saya-antrean' : '#/beranda'; if (!location.hash || /login/.test(location.hash)) App.go(home); else route(); }
@@ -116,11 +106,7 @@
   (function loop() {
     const idle = Date.now() - last > 60000, wait = idle ? 60000 : 15000;
     setTimeout(async () => {
-<<<<<<< HEAD
-      const c = App.cur, P = c && Pages[c.name];
-=======
       const c = App.cur, P = c && Pages[c.name]; if (App.user && !idle) ringkas();
->>>>>>> e530d8a (SIM Klinik v2.2.0)
       if (document.visibilityState === 'visible' && App.user && P && P.poll && !polling && navigator.onLine !== false) { polling = true; try { await P.poll(c.root, c.params); } catch (e) { } polling = false; }
       loop();
     }, wait);
