@@ -77,6 +77,12 @@
   // Delegasi klik: on(root, {act: fn(el,ev)})
   U.on = (root, map) => root.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && map[el.dataset.act]) map[el.dataset.act](el, e); });
   U.print = html => { let r = document.getElementById('print-root'); if (!r) { r = document.createElement('div'); r.id = 'print-root'; document.body.appendChild(r); } r.innerHTML = html; document.body.classList.add('print-doc'); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('print-doc'), 500); }, 50); };
+<<<<<<< HEAD
+=======
+  // Unduh berkas dari base64 (PDF dari server)
+  U.unduh = (b64, nama, mime) => { const bin = atob(b64), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); const url = URL.createObjectURL(new Blob([a], { type: mime || 'application/pdf' })), l = document.createElement('a'); l.href = url; l.download = nama || 'dokumen.pdf'; document.body.appendChild(l); l.click(); setTimeout(() => { l.remove(); URL.revokeObjectURL(url); }, 1500); };
+  U.pdf = async (btn, action, data) => { const r = await U.act(btn, () => API.call(action, data)); if (r) { U.unduh(r.base64, r.nama_file, r.mime); U.toast('PDF diunduh' + (r.salinan ? ' (SALINAN)' : '') + (r.arsip ? ' · diarsipkan ke Drive' : ''), 'ok'); } return r; };
+>>>>>>> e530d8a (SIM Klinik v2.2.0)
   U.kpi = (label, val, sub, icon) => '<div class="card kpi"><div class="lbl">' + (icon ? U.ic(icon, 'sm') : '') + U.esc(label) + '</div><div class="val">' + val + '</div>' + (sub ? '<div class="small muted">' + sub + '</div>' : '') + '</div>';
   window.U = U;
 })();

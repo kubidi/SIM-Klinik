@@ -1,1 +1,1 @@
-window.APP_CONFIG = { GAS_URL: 'https://script.google.com/macros/s/AKfycbzZf3BeXxno7F63Sqw9885W4UAzNjhLTNlFAN_kcy8U-cCkWxRzSsSjWZxyfdXQohd0qA/exec' };
+window.APP_CONFIG = { GAS_URL: 'https://script.google.com/macros/s/AKfycbyl2wHbTfsJ0cdBY3BilpGwbbxgPqDRMThLh3ag11_aZ75qBM5GJQ30hLeZ3JqZFYwi/exec' };
