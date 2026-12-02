@@ -104,7 +104,7 @@
   let last = Date.now(); ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { last = Date.now(); }, { passive: true }));
   let polling = false;
   (function loop() {
-    const idle = Date.now() - last > 60000, wait = idle ? 60000 : 15000;
+    const idle = Date.now() - last > 60000, wait = idle ? 60000 : 8000;
     setTimeout(async () => {
       const c = App.cur, P = c && Pages[c.name]; if (App.user && !idle) ringkas();
       if (document.visibilityState === 'visible' && App.user && P && P.poll && !polling && navigator.onLine !== false) { polling = true; try { await P.poll(c.root, c.params); } catch (e) { } polling = false; }
