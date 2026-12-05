@@ -253,3 +253,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 .tabs button{font:inherit;font-weight:600;color:var(--text-2);background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
 .tabs button:hover{color:var(--text)}.tabs button.on{color:var(--primary);border-bottom-color:var(--primary)}
 [hidden]{display:none!important}
+
+/* Laboratorium */
+.lab-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 90px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
+.lab-fl{font-size:13px;text-align:right}.lab-f.hi{color:var(--err)}.lab-f.lo{color:var(--warn)}
+.lab-ord{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border)}
+.lo-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 12px}
+.row-actions{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:600px){.lab-row{grid-template-columns:1fr}.lab-fl{text-align:left}}
